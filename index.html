@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="theme-color" content="#0F0F0F">
+  <title>防螫計畫 · STING PREV.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,900;1,400&family=Noto+Sans+TC:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ══ 01 SPLASH ══════════════════════════════════ -->
+  <div class="screen active" id="screen-splash">
+    <div class="splash-badge">G05 · 防螫計畫</div>
+    <div class="splash-hero">
+      <h1 class="splash-title">
+        <span class="st-sting">STING</span>
+        <span class="st-prev">PREV.</span>
+        <span class="st-prog">PROG.</span>
+      </h1>
+      <p class="splash-sub">危險被範圍阻制，危險行為放大</p>
+    </div>
+    <div class="splash-actions">
+      <button class="btn-primary" onclick="startApp()">開始 START</button>
+      <button class="btn-ghost" onclick="startApp()">訪客模式 GUEST MODE</button>
+    </div>
+  </div>
+
+  <!-- ══ 02 HOME ══════════════════════════════════ -->
+  <div class="screen" id="screen-home">
+    <div class="screen-scroll">
+      <div class="page-topbar">
+        <div class="page-super">STING PREV.</div>
+        <button class="sos-pill" onclick="goTo('emergency')">SOS</button>
+      </div>
+      <h1 class="page-title">首頁</h1>
+      <div class="section-header">
+        <span class="sh-line"></span>
+        <span class="sh-label">辨識物種 SPECIES ID</span>
+      </div>
+      <div class="stack-outer">
+        <div class="card-stack" id="card-stack"></div>
+        <div class="stack-hint" id="stack-hint">
+          <span class="sh-arrow">←</span>
+          <span class="sh-text">左右滑動認識物種</span>
+          <span class="sh-arrow">→</span>
+        </div>
+        <div class="stack-counter" id="stack-counter"></div>
+      </div>
+    </div>
+    <nav class="tab-bar" data-active="home"></nav>
+  </div>
+
+  <!-- ══ 03 EMERGENCY ══════════════════════════════ -->
+  <div class="screen" id="screen-emergency">
+    <div class="screen-scroll">
+      <div class="page-super emergency-super">EMERGENCY</div>
+      <h1 class="page-title">發生了</h1>
+      <button class="call-119-btn" onclick="call119()">
+        <div class="call-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M6.6 10.8c1.2 2.4 3.2 4.4 5.6 5.6l1.8-1.8c.2-.2.6-.2.8 0 1 .4 2.2.6 3.2.6.6 0 1 .4 1 1V18c0 .6-.4 1-1 1C9.8 19 3 12.2 3 4c0-.6.4-1 1-1h1.8c.6 0 1 .4 1 1 0 1 .2 2.2.6 3.2.2.4 0 .8-.2 1L5.4 10c-.2.2.4.6 1.2.8Z" fill="white"/>
+          </svg>
+        </div>
+        <div class="call-info">
+          <div class="call-title">一鍵撥打 119</div>
+          <div class="call-sub">傳送定位、隊員通報</div>
+        </div>
+        <div class="call-arrow">›</div>
+      </button>
+      <div class="section-header">
+        <span class="sh-line"></span>
+        <span class="sh-label">情境台選 SELECT SCENARIO</span>
+      </div>
+      <div class="scenario-list">
+        <div class="scenario-card" onclick="expandScenario(this, 0)">
+          <div class="sc-icon sc-icon-yellow">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="3" fill="#F5C418"/>
+              <path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke="#F5C418" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="sc-content">
+            <div class="sc-title">遇到蜂（尚未攻擊）</div>
+            <div class="sc-sub">冷靜、保持距離、不要揮手</div>
+          </div>
+          <div class="sc-chevron">›</div>
+        </div>
+        <div class="scenario-card sc-orange" onclick="expandScenario(this, 1)">
+          <div class="sc-icon sc-icon-orange">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M13 2L4 14H12L11 22L20 10H12L13 2Z" fill="#FF9500"/>
+            </svg>
+          </div>
+          <div class="sc-content">
+            <div class="sc-title">被螫傷</div>
+            <div class="sc-sub">離開現場 → 清理傷口 → 冰敷</div>
+          </div>
+          <div class="sc-chevron">›</div>
+        </div>
+        <div class="scenario-card sc-red" onclick="call119()">
+          <div class="sc-icon sc-icon-red">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" fill="#FF3B30"/>
+              <line x1="12" y1="9" x2="12" y2="13" stroke="white" stroke-width="1.5"/>
+              <circle cx="12" cy="17" r="0.5" fill="white" stroke="white"/>
+            </svg>
+          </div>
+          <div class="sc-content">
+            <div class="sc-title">群攻！立即撥 119</div>
+            <div class="sc-sub">全速逃離，勿回頭</div>
+          </div>
+          <div class="sc-chevron sc-chevron-red">›</div>
+        </div>
+        <div class="scenario-card sc-warning">
+          <div class="sc-icon sc-icon-warning">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" stroke="#F5C418" stroke-width="2"/>
+              <line x1="12" y1="9" x2="12" y2="13" stroke="#F5C418" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="12" cy="17" r="0.5" fill="#F5C418" stroke="#F5C418"/>
+            </svg>
+          </div>
+          <div class="sc-content">
+            <div class="sc-title">過敏反應提示</div>
+            <div class="sc-sub">呼吸困難、臉部腫脹、暈眩 → 立即撥 119 告知過敏病史</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <nav class="tab-bar" data-active="emergency"></nav>
+  </div>
+
+  <!-- ══ 04 LEARN ══════════════════════════════════ -->
+  <div class="screen" id="screen-learn">
+    <div class="screen-scroll">
+      <div class="page-super">LEARN</div>
+      <h1 class="page-title">學習</h1>
+      <div class="section-header">
+        <span class="sh-line"></span>
+        <span class="sh-label">行為判斷 BEHAVIOR READING</span>
+      </div>
+      <div class="learn-list">
+        <div class="learn-card lv1">
+          <div class="lv-badge lv-yellow">LV.1</div>
+          <div class="lv-content">
+            <div class="lv-title">蜂巢飛近身邊</div>
+            <div class="lv-tags">
+              <span class="tag-do">✓ 放慢沉靜</span>
+              <span class="tag-dont">✗ 揮手跑走</span>
+            </div>
+          </div>
+        </div>
+        <div class="learn-card lv2">
+          <div class="lv-badge lv-orange">LV.2</div>
+          <div class="lv-content">
+            <div class="lv-title">螺著頭部飛旋</div>
+            <div class="lv-tags">
+              <span class="tag-do">✓ 掩護退場</span>
+              <span class="tag-dont">✗ 快速移步</span>
+            </div>
+          </div>
+        </div>
+        <div class="learn-card lv3">
+          <div class="lv-badge lv-red-dim">LV.3</div>
+          <div class="lv-content">
+            <div class="lv-title">數量同時變多</div>
+            <div class="lv-tags">
+              <span class="tag-do">✓ 立刻逃離</span>
+              <span class="tag-dont">✗ 全面抵抗</span>
+            </div>
+          </div>
+        </div>
+        <div class="learn-card sos-card">
+          <div class="lv-badge lv-red">SOS</div>
+          <div class="lv-content">
+            <div class="lv-title">已被攻擊！</div>
+            <div class="lv-tags">
+              <span class="tag-do">✓ 全速奔跑</span>
+              <span class="tag-dont">✗ 揮手反擊</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <nav class="tab-bar" data-active="learn"></nav>
+  </div>
+
+  <!-- ══ 05 PREVENT ══════════════════════════════════ -->
+  <div class="screen" id="screen-prevent">
+    <div class="screen-scroll">
+      <div class="page-super">PREVENT</div>
+      <div class="prevent-header-row">
+        <h1 class="page-title" style="margin-bottom:0">出發前檢查</h1>
+        <button class="btn-complete" onclick="completeAll()">全部完成</button>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <span class="progress-label" id="progress-label">0 / 4</span>
+      </div>
+      <div class="section-header" style="margin-top:24px">
+        <span class="sh-line"></span>
+        <span class="sh-label">準備清單 CHECKLIST</span>
+      </div>
+      <div class="checklist" id="checklist">
+        <div class="check-item done" data-id="1" onclick="toggleCheck(1)">
+          <div class="check-box checked" id="chk-1">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="check-content">
+            <div class="check-title">穿著淺色衣物</div>
+            <div class="check-sub">避免深色或花紋引發誤攻</div>
+          </div>
+        </div>
+        <div class="check-item done" data-id="2" onclick="toggleCheck(2)">
+          <div class="check-box checked" id="chk-2">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="check-content">
+            <div class="check-title">避免使用香水</div>
+            <div class="check-sub">氣味香甜可能吸引蜂類</div>
+          </div>
+        </div>
+        <div class="check-item" data-id="3" onclick="toggleCheck(3)">
+          <div class="check-box" id="chk-3">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="check-content">
+            <div class="check-title">攜帶急救包</div>
+            <div class="check-sub">含抗組織胺、繃帶包材</div>
+          </div>
+        </div>
+        <div class="check-item" data-id="4" onclick="toggleCheck(4)">
+          <div class="check-box" id="chk-4">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="check-content">
+            <div class="check-title">確認緊急聯絡人已設定</div>
+            <div class="check-sub">SOS 可直接通告緊急聯絡人</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <nav class="tab-bar" data-active="prevent"></nav>
+  </div>
+
+  <!-- ══ 07 PROFILE ══════════════════════════════════ -->
+  <div class="screen" id="screen-profile">
+    <div class="screen-scroll">
+      <div class="profile-topbar">
+        <div class="page-super">PROFILE</div>
+        <button class="icon-btn">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="3" stroke="white" stroke-width="1.8"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" stroke="white" stroke-width="1.8"/>
+          </svg>
+        </button>
+      </div>
+      <h1 class="page-title">個人</h1>
+      <div class="profile-card">
+        <div class="profile-avatar">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="#F5C418" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="7" r="4" stroke="#F5C418" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="profile-name">陳小明</div>
+        <div class="profile-sub">G05 · 防螫計畫成員</div>
+        <button class="btn-edit">編輯個人資料</button>
+      </div>
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-num">15</div>
+          <div class="stat-label">週飛</div>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat-item">
+          <div class="stat-num">32</div>
+          <div class="stat-label">辨識</div>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat-item">
+          <div class="stat-num">3</div>
+          <div class="stat-label">獲勳</div>
+        </div>
+      </div>
+      <div class="section-header">
+        <span class="sh-line"></span>
+        <span class="sh-label">成就 ACHIEVEMENTS</span>
+      </div>
+      <div class="list-cards">
+        <div class="list-card">
+          <div class="lc-icon" style="background:rgba(245,196,24,0.12)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="#F5C418" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="lc-content">
+            <div class="lc-title">蜂類辨識達人</div>
+            <div class="lc-sub">成功辨識 30 個以上物種</div>
+          </div>
+          <div class="lc-arrow">›</div>
+        </div>
+        <div class="list-card">
+          <div class="lc-icon" style="background:rgba(255,59,48,0.12)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M22 12h-4l-3 9L9 3l-3 9H2" stroke="#FF3B30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="lc-content">
+            <div class="lc-title">緊急救援者</div>
+            <div class="lc-sub">成功引導 3 次緊急通報</div>
+          </div>
+          <div class="lc-arrow">›</div>
+        </div>
+      </div>
+      <div class="section-header">
+        <span class="sh-line"></span>
+        <span class="sh-label">設定 SETTINGS</span>
+      </div>
+      <div class="list-cards" style="margin-bottom:40px">
+        <div class="list-card">
+          <div class="lc-icon" style="background:rgba(245,196,24,0.12)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" stroke="#F5C418" stroke-width="2"/><path d="M13.73 21a2 2 0 0 1-3.46 0" stroke="#F5C418" stroke-width="2"/></svg>
+          </div>
+          <div class="lc-content">
+            <div class="lc-title">通知設定</div>
+          </div>
+          <div class="lc-arrow">›</div>
+        </div>
+      </div>
+    </div>
+    <nav class="tab-bar" data-active="profile"></nav>
+  </div>
+
+  <!-- ══ 06 SPECIES DETAIL ══════════════════════════ -->
+  <div class="screen" id="screen-species">
+    <div class="detail-nav">
+      <button class="back-btn" onclick="goBack()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><polyline points="15 18 9 12 15 6" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        返回
+      </button>
+      <span class="detail-nav-title">蜂種辨識</span>
+      <button class="icon-btn">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div class="screen-scroll detail-scroll" id="species-detail-content"></div>
+  </div>
+
+</div><!-- #app -->
+<script src="app.js"></script>
+</body>
+</html>
