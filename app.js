@@ -17,7 +17,7 @@ const SPECIES = [
     colorDesc: '黑頭黃腹',
     habitat: '低海拔山區',
     season: '5–10 月',
-    img: '../images/generated-1774188976034.png',
+    img: 'images/generated-1774188976034.png',
     morphology: '黑腹虎頭蜂體型全黑，胸部黑色帶黃素質，後部有明顯黃澤棲條紋，末端數節金黃。蜂巢多建於地下或坑洞，溼暖氣候下活躍性高。攻擊蜂巢巢域範圍極大，為台灣每年螫傷案列較多之物種，攻擊性極大，分布遍及全台。',
     rules: [
       '保持冷靜，不要揮舞手臂',
@@ -39,7 +39,7 @@ const SPECIES = [
     colorDesc: '黃頭黑腹',
     habitat: '低中海拔',
     season: '4–10 月',
-    img: '../images/generated-1774187740948.png',
+    img: 'images/generated-1774187740948.png',
     morphology: '台灣體型最大的虎頭蜂，頭部明顯橘黃色，胸部黑色帶深棕，腹部黑色帶黃橙斑紋。蜂后多建於地下或樹洞，攻擊性為台灣蜂種中較強者，受刺激時十分兇猛，每年造成數起螫傷甚至死亡事件。',
     rules: [
       '保持冷靜，不要揮舞手臂',
@@ -61,7 +61,7 @@ const SPECIES = [
     colorDesc: '黑身黃腰',
     habitat: '平地低海拔',
     season: '全年',
-    img: '../images/generated-1774188998324.png',
+    img: 'images/generated-1774188998324.png',
     morphology: '腰部第 2 腹節明顯黃色，其餘部位黑色。常見於都市及郊外，在建築物陰涼處或灌叢築巢，通常為下垂式蜂巢，攻擊性極強，為台灣最常見的城市蜂種之一，全年均可見到活動。',
     rules: [
       '保持冷靜，不要揮舞手臂',
@@ -83,7 +83,7 @@ const SPECIES = [
     colorDesc: '暗橙黃足',
     habitat: '平地至山區',
     season: '3–11 月',
-    img: '../images/generated-1774189025696.png',
+    img: 'images/generated-1774189025696.png',
     morphology: '體色暗褐近黑色，足部末端黃色為識別特徵，腹部各節有橙黃色細帶，為台灣分布最廣的虎頭蜂之一。築巢常見於屋簷、樹叢或地下，攻擊性強，近年入侵歐洲造成生態問題。',
     rules: [
       '保持冷靜，不要揮舞手臂',
@@ -105,7 +105,7 @@ const SPECIES = [
     colorDesc: '黑腹黃環',
     habitat: '低海拔山區',
     season: '4–10 月',
-    img: '../images/generated-1774189050096.png',
+    img: 'images/generated-1774189050096.png',
     morphology: '外觀類似中華大虎頭蜂，腹部黑色帶黃橙色環節，體型稍小。喜於地下或朽木中築巢，攻擊性中等，遇刺激時反應激烈，被螫後毒素量較大。',
     rules: [
       '保持冷靜，不要揮舞手臂',
@@ -127,7 +127,7 @@ const SPECIES = [
     colorDesc: '棕紅細腰',
     habitat: '平地市區',
     season: '全年',
-    img: '../images/generated-1774189106083.png',
+    img: 'images/generated-1774189106083.png',
     morphology: '體型修長，棕紅色或深褐色，腰部極細為其特徵。常見於屋簷、窗框及植物葉片背面築巢，為開放式小型蜂巢。攻擊性相對低，但受干擾時仍會螫人，對過敏體質者仍須注意。',
     rules: [
       '保持冷靜，勿驚擾蜂巢',
@@ -149,7 +149,7 @@ const SPECIES = [
     colorDesc: '黑腹橙紋',
     habitat: '中高海拔山區',
     season: '5–10 月',
-    img: '../images/generated-1774189128219.png',
+    img: 'images/generated-1774189128219.png',
     morphology: '姬虎頭蜂腹部黑色帶橙黃色條紋，外型與黑腹虎頭蜂相似但體型略小。主要分布於中高海拔山區，攻擊性中等，因棲地較偏僻，與人類接觸機會相對較少，但登山健行者需特別留意。',
     rules: [
       '登山時穿著長袖長褲減少裸露皮膚',
